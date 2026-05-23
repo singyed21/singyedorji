@@ -1,0 +1,416 @@
+:root {
+    --bhutan-maroon: #7b1113;
+    --bhutan-gold: #d4af37;
+    --soft-cream: #fdfaf5;
+    --card-bg: #f3ede2;
+    --border-color: #a68b6d;
+    --text-dark: #333333;
+    --white: #ffffff;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--soft-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent subtle horizontal layout shaking on mobile swing */
+}
+
+/* =========================
+   HEADER
+========================= */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--white);
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-family: 'Marcellus', serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--bhutan-maroon);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--bhutan-maroon);
+    margin-left: 20px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--bhutan-gold);
+}
+
+nav a.active {
+    color: var(--bhutan-gold);
+    border-bottom: 2px solid var(--bhutan-gold);
+}
+
+/* Hover underline effect */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background-color: var(--bhutan-gold);
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   PAGE TITLE BANNER
+========================= */
+.page-title-banner {
+    background-color: var(--bhutan-maroon);
+    background-image: url('https://www.transparenttextures.com/patterns/woven.png');
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 4px solid var(--bhutan-gold);
+}
+
+.page-title-banner h1 {
+    font-family: 'Marcellus', serif;
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   MAIN WRAPPER
+========================= */
+.content-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   INFO CARD
+========================= */
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* Decorative Corner */
+.info-card::before {
+    content: "◈";
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    color: var(--bhutan-maroon);
+    font-size: 12px;
+}
+
+/* =========================
+   CARD LAYOUT
+========================= */
+.card-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+}
+
+/* =========================
+   CARD IMAGES
+========================= */
+.card-visual img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.card-visual img:hover {
+    transform: scale(1.03);
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+.card-text h2 {
+    font-family: 'Marcellus', serif;
+    color: var(--bhutan-maroon);
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.card-text h3 {
+    color: var(--bhutan-maroon);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.card-text p {
+    color: #333;
+    font-size: 1rem;
+}
+
+/* =========================
+   SPECIAL SECTION
+========================= */
+.special-usage .card-inner {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 30px;
+}
+
+/* Usage Row */
+.usage-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    align-items: flex-start;
+}
+
+.usage-row img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0; /* Prevents icons from turning into skinny ovals on tight screens */
+}
+
+.usage-row h3 {
+    color: var(--bhutan-maroon);
+    margin-bottom: 5px;
+}
+
+/* =========================
+   SIDE IMAGE
+========================= */
+.side-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* =========================
+   IMAGE GALLERY
+========================= */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover; /* Fixed from 'fill' to prevent weird layout image stretching */
+    border-radius: 8px;
+}
+
+.gallery-item p {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--bhutan-maroon);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+    background-color: var(--bhutan-maroon);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 50px;
+}
+
+.site-footer p {
+    font-family: 'Marcellus', serif;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ==================================
+   CONSOLIDATED RESPONSIVE DESIGN
+================================== */
+
+/* Layout Collapse for Tablets and Medium Viewports */
+@media (max-width: 900px) {
+    .content-wrapper {
+        margin: 20px auto;
+    }
+
+    .card-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card-visual img {
+        width: 100%;
+        max-width: 450px; /* Prevents the photo from scaling giant on larger tablets */
+        height: auto;
+        aspect-ratio: 1 / 1; /* Retains clean square geometric layout proportion */
+    }
+
+    .special-usage .card-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .usage-row {
+        text-align: left;
+    }
+
+    .side-visual img {
+        height: 300px;
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr; /* Drops gallery down to a single column list stack */
+        gap: 15px;
+    }
+}
+
+/* Small Tablets & Mobile Navigation Stacking */
+@media (max-width: 768px) {
+    .site-header {
+        position: relative; /* Disables sticky lock on small viewports to save vertical screen space */
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px 12px; /* Balanced spacing around wrapped text navigation tags */
+    }
+
+    .page-title-banner h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Portrait Small Smart Phones */
+@media (max-width: 480px) {
+    .page-title-banner {
+        padding: 25px 10px;
+    }
+
+    .page-title-banner h1 {
+        font-size: 1.6rem;
+    }
+
+    .card-inner {
+        padding: 20px 15px;
+    }
+
+    .card-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .usage-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .gallery-item img {
+        height: 200px; /* Keeps user scrolling comfortable on compact phone models */
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

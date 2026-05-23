@@ -1,0 +1,182 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: #f5f3f1;
+    color: #222;
+    overflow-x: hidden; /* Prevent horizontal layout shaking on mobile swipe */
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: white;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: maroon;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.hero{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 40px 20px;
+}
+
+.profile-photo{
+    width: 230px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 5px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 25px;
+    flex-shrink: 0; /* Prevents the image from warping or squishing in flex containers */
+}
+
+.hero h1{
+    font-size: 3rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero p{
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.btn{
+    background: maroon;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn:hover{
+    background: darkred;
+}
+
+#projects{
+    padding: 60px 80px;
+}
+
+#projects h2{
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+#projects p{
+    margin-bottom: 30px;
+}
+
+.grid{
+    display: grid;
+    /* Auto-fit dynamically handles column count, but the outer padding needs management on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.project-card{
+    background: #ececec;
+    padding: 30px;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.project-card h3{
+    color: blue;
+    margin-bottom: 15px;
+}
+
+footer{
+    text-align: center;
+    padding: 25px;
+    background: white;
+    margin-top: 40px;
+}
+
+/* ==================================
+   CONSOLIDATED RESPONSIVE DESIGN
+================================== */
+
+/* Tablets and Medium Screen Optimizations */
+@media (max-width: 768px) {
+    nav {
+        padding: 20px 40px; /* Relieves severe padding pressure */
+    }
+
+    #projects {
+        padding: 50px 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem; /* Downscales slightly so long titles don't wrap aggressively */
+    }
+}
+
+/* Portrait Mobile Devices */
+@media (max-width: 480px) {
+    nav {
+        flex-direction: column; /* Vertical navigation stack for small screens */
+        gap: 15px;
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    .nav-links a {
+        margin: 5px 10px; /* Switches horizontal left-margin to inline blocks */
+        display: inline-block;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .profile-photo {
+        width: 180px;  /* Keeps the photo crisp and proportional on small screens */
+        height: 240px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1.05rem;
+    }
+
+    #projects {
+        padding: 40px 15px; /* Reclaims horizontal screen space for full card utility */
+    }
+
+    #projects h2 {
+        font-size: 1.8rem;
+    }
+
+    .project-card {
+        padding: 20px; /* Gives internal content breathing room without wasting container width */
+    }
+}
